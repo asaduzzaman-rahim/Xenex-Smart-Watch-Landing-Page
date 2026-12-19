@@ -1,4 +1,4 @@
-# Xen Lite Black --- Smartwatch Landing Page
+# Xen Lite Black --- Smart Watch Landing Page
 
 A modern, dark-themed product landing page for the **Xen Lite Black**
 smartwatch. Built with reusable React components, Tailwind CSS, and
