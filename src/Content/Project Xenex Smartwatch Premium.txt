@@ -1,0 +1,590 @@
+# Project: Xenex Smartwatch Premium Landing Page Redesign
+
+## 1. Role & Objective
+
+Act as a Senior Frontend Developer, React Architect, UI/UX Designer, and Motion Design Specialist.
+
+I have an existing smartwatch product landing page. I will provide two reference screenshots:
+
+- **Reference Image 1:** My current landing page. Preserve its existing product identity and use its current content as the starting point.
+- **Reference Image 2:** My visual design reference. Use its layout, product storytelling, premium visual hierarchy, image placement, and section-based structure as inspiration.
+
+Your task is to redesign and customize the entire existing landing page into a premium, modern, visually engaging Xenex Smartwatch product website.
+
+Do not simply create a static mockup. Implement the actual working website inside my existing VS Code project.
+
+## 2. Technology Stack
+
+Use the following technologies where appropriate:
+
+- React.js
+- Vite, if the existing project uses Vite
+- Tailwind CSS
+- JavaScript or TypeScript, matching the existing project
+- Framer Motion or Motion for React animations
+- React Icons or Lucide React
+- HTML5 video elements for background and product videos
+
+Optional:
+- GSAP for advanced scroll-based animations
+- React Three Fiber / Three.js only if a genuine 3D product presentation adds value
+
+First, inspect my existing project structure, package.json, dependencies, routes, components, assets, and styling system.
+
+Reuse the existing technology stack wherever possible. Do not unnecessarily recreate the project or replace working functionality.
+
+## 3. Design Direction
+
+Create a premium futuristic smartwatch landing page inspired by Reference Image 2.
+
+Visual direction:
+
+- Luxury wearable technology
+- Modern product showcase
+- Clean editorial layouts
+- Dark charcoal, black, white, and controlled red accents
+- Large bold typography
+- High-quality smartwatch product visuals
+- Rounded cards with subtle borders
+- Soft gradients and atmospheric lighting
+- Smooth transitions and polished micro-interactions
+- Full-width media sections
+- Balanced whitespace and readable content
+
+Use the second screenshot as visual inspiration, not as an exact pixel-by-pixel copy.
+
+Keep the Xenex brand identity consistent throughout the website.
+
+## 4. Mandatory Component-Based Architecture
+
+Build every major page section as an independent, reusable React component.
+
+Suggested project structure:
+
+src/
+  components/
+    layout/
+      Navbar.jsx
+      Footer.jsx
+      SectionContainer.jsx
+
+    hero/
+      HeroSection.jsx
+      HeroBackground.jsx
+      ProductShowcase.jsx
+
+    product/
+      ProductOverview.jsx
+      ProductHighlights.jsx
+      KeyFeatures.jsx
+      ProductSpecifications.jsx
+      FeatureGrid.jsx
+      ProductBenefits.jsx
+
+    media/
+      BackgroundVideo.jsx
+      ProductVideo.jsx
+      VideoShowcaseSection.jsx
+
+    interactive/
+      ScrollProgress.jsx
+      BackToTop.jsx
+      VideoControls.jsx
+
+    animations/
+      RevealOnScroll.jsx
+
+  data/
+    smartwatchData.js
+
+  hooks/
+    useReducedMotion.js
+
+  assets/
+    images/
+    videos/
+    icons/
+
+  pages/
+    SmartwatchLandingPage.jsx
+
+  App.jsx
+  main.jsx
+
+Adapt this structure to the actual project. If TypeScript is already used, use .tsx and .ts files.
+
+Requirements:
+
+- Every major section must have its own component file.
+- Keep product content in a centralized data file.
+- Reuse common UI components.
+- Avoid placing the entire website inside App.jsx.
+- Avoid huge components and duplicated markup.
+- Use semantic HTML and maintainable code.
+- Use consistent naming conventions.
+
+## 5. Website Sections and Content
+
+### Section 1: Navigation Bar
+
+Create a premium, minimal navigation bar featuring:
+
+- Xenex logo
+- Home
+- Product Features
+- Specifications
+- Product Overview
+- Product Details button
+
+Requirements:
+
+- Transparent or dark navigation over the hero section.
+- Sticky navigation when appropriate.
+- Smooth scrolling to relevant sections.
+- Responsive mobile navigation.
+- Functional buttons and accessible keyboard interactions.
+
+Do not invent additional product variants or unsupported shopping functionality.
+
+### Section 2: Hero Section
+
+Create a cinematic hero section inspired by Reference Image 1.
+
+Main headline:
+
+"Calls.
+Health.
+Sport."
+
+Supporting text:
+
+"Take calls from your wrist, track heart rate and SpO₂ all day, and train with 100+ sports modes on a 2.01-inch HD display."
+
+Primary CTA:
+
+"See What's Inside"
+
+Secondary CTA:
+
+"Explore Features"
+
+Hero highlights:
+
+- 2.01-inch HD display
+- Bluetooth calling
+- 100+ sports modes
+- IP68 water and dust resistance
+
+Visual requirements:
+
+- Large smartwatch product image or transparent product render.
+- Product centered or positioned to one side.
+- Atmospheric gradient background.
+- Subtle animated rings, floating shapes, and glow effects.
+- Feature cards positioned around the product.
+- Strong headline hierarchy.
+- Smooth entrance animation for the heading, product, and feature cards.
+
+The hero should feel premium and futuristic, not cluttered.
+
+### Section 3: Hero Background Video
+
+Create a reusable BackgroundVideo component.
+
+Requirements:
+
+- Support a full-width background video.
+- Video should cover its container using object-fit: cover.
+- Add a dark gradient overlay to preserve text readability.
+- Support muted, autoplay, loop, and playsInline.
+- Use poster images while the video loads.
+- Provide a graceful fallback if the video cannot play.
+- Respect reduced-motion preferences.
+- Never let video playback block page interaction.
+
+Allow the hero to use either a video background or an animated CSS background through a configuration option.
+
+### Section 4: Product Highlights
+
+Create a responsive grid of six feature cards.
+
+Display the following exact content:
+
+1. **2.01"** — Ultra-Large HD Touch Screen
+2. **100+** — Sports Modes
+3. **IP68** — Water & Dust Resistance
+4. **300mAh** — Battery Capacity
+5. **HR + SpO₂** — Health Monitoring
+6. **Android & iOS** — Compatible
+
+Design:
+
+- Dark translucent cards.
+- Subtle borders and gradients.
+- Red accent typography.
+- Small supporting descriptions.
+- Smooth hover animations.
+- Responsive grid layout.
+
+Each card must be a reusable component driven by data.
+
+### Section 5: Product Overview
+
+Heading:
+
+"Product Overview"
+
+Content:
+
+"Stay connected, active, and informed with a feature-packed smartwatch designed for everyday use. With a 2.01-inch HD touch display, Bluetooth calling, health monitoring, 100+ sports modes, and IP68 water and dust resistance, it combines smart features with a practical design."
+
+Display the overview inside a premium content card.
+
+Use readable typography, comfortable spacing, and subtle scroll-reveal animation.
+
+### Section 6: Product Video Showcase
+
+Create a dedicated product video section.
+
+Requirements:
+
+- Large responsive video player.
+- Optional autoplay background presentation.
+- User-controlled playback for demonstration videos.
+- Poster image before playback.
+- Play/pause controls for foreground videos.
+- Proper aspect ratio and responsive sizing.
+- Optional caption or overlay text.
+- Graceful handling of missing video files.
+
+Use this section to showcase the smartwatch design, display, calling experience, and everyday use.
+
+Do not assume that actual video files already exist. Create a clear asset configuration so I can add my own videos later.
+
+### Section 7: Key Features
+
+Heading:
+
+"Key Features"
+
+Create six independent feature groups.
+
+**A. Display**
+
+- 2.01" Ultra-Large HD Display — Enjoy a bright and clear viewing experience.
+- 2.01" HD Display — Bigger screen, better viewing.
+
+**B. Connectivity**
+
+- True Sync Pairing — Quick pairing with lower power consumption.
+- Android & iOS Compatible — Works with both major mobile platforms.
+
+**C. Calls & Voice**
+
+- Bluetooth Calling — Make and receive calls directly from your smartwatch. Stay connected on the go.
+- Hands-Free Calls — Stay connected without reaching for your phone.
+- AI Voice Assistant — Access supported voice assistant features conveniently.
+
+**D. Health & Sports**
+
+- Health Monitoring — Track heart rate and SpO₂ throughout the day. Keep track of your wellness.
+- All-Day Heart Rate Monitoring — Track your heart rate with dynamic data analysis.
+- 100+ Sports Modes — Track a wide range of workouts and activities.
+
+**E. Durability**
+
+- IP68 Water & Dust Resistance — Designed to handle everyday exposure to water and dust.
+- IP68 Protection — Built for active lifestyles.
+
+**F. Power**
+
+- 300mAh Battery — Designed for reliable everyday use.
+
+Design requirements:
+
+- Separate cards for each feature category.
+- Red category labels or accent borders.
+- Clear heading and description hierarchy.
+- Consistent spacing and card sizes.
+- Responsive grid with one column on small screens.
+- Subtle entrance and hover animations.
+
+Preserve the supplied feature meanings. You may reorganize repeated information for visual clarity, but do not remove any unique feature.
+
+### Section 8: Product Specifications
+
+Heading:
+
+"Specifications"
+
+Present a clear, responsive specification table or grid.
+
+Include:
+
+- Display: 2.01" Ultra-Large HD Touch Screen
+- Bluetooth Calling: Supported
+- Battery Capacity: 300mAh
+- Water Resistance: IP68 Rated
+- Compatibility: Android & iOS
+- Sports Modes: 100+
+- Health Monitoring: Heart Rate & SpO₂
+- Pairing: True Sync Quick Pairing
+- Voice Assistant: AI Voice Assistant
+- Calling: Hands-Free Phone Calls
+
+Requirements:
+
+- Keep labels and values visually distinct.
+- Use consistent spacing.
+- Ensure mobile readability.
+- Add subtle reveal animations.
+- Make all specifications editable from the centralized product data file.
+
+Do not invent unprovided technical specifications.
+
+### Section 9: Product Benefits
+
+Create a visual benefits section using cards, icons, and product imagery.
+
+Use these exact benefit messages:
+
+- 2.01" HD Display — Bigger screen, better viewing.
+- Bluetooth Calling — Stay connected on the go.
+- Health Monitoring — Keep track of your wellness.
+- 100+ Sports Modes — Train smarter every day.
+- IP68 Protection — Built for active lifestyles.
+
+Use an alternating layout of text and smartwatch media where appropriate.
+
+### Section 10: Full-Width Background Video Section
+
+Create an immersive video section between the product content and the final CTA.
+
+Requirements:
+
+- Full-width cinematic background video.
+- Dark overlay and readable text.
+- Smooth scroll transitions.
+- Responsive video cropping.
+- Fallback poster image.
+- Optional foreground headline and CTA.
+
+Suggested headline:
+
+"Built for Active Lifestyles"
+
+Supporting text:
+
+"Stay connected, track your wellness, and move through your day with confidence."
+
+Only use claims supported by the supplied product information.
+
+### Section 11: Final CTA
+
+Heading:
+
+"Discover Your Everyday Smartwatch"
+
+Supporting text:
+
+"Experience connected calls, health monitoring, and 100+ sports modes in one practical smartwatch."
+
+CTA:
+
+"Explore Product Features"
+
+The button should scroll to the relevant product section.
+
+Do not add fake checkout, fake pricing, or nonfunctional purchase buttons.
+
+### Section 12: Footer
+
+Create a minimal premium footer featuring:
+
+- Xenex brand name or logo.
+- Smartwatch product name.
+- Navigation links.
+- Product features link.
+- Specifications link.
+- Copyright notice.
+
+Keep the footer clean and responsive.
+
+Do not invent social media links, support details, or legal policies.
+
+## 6. Video Asset Management
+
+I will add my own product videos to the project later.
+
+Create a centralized media configuration file or section in smartwatchData.js.
+
+Example structure:
+
+export const smartwatchMedia = {
+  heroBackground: {
+    src: "/videos/watch-hero.mp4",
+    poster: "/images/watch-hero-poster.webp",
+  },
+  productShowcase: {
+    src: "/videos/watch-showcase.mp4",
+    poster: "/images/watch-showcase-poster.webp",
+  },
+  lifestyleBackground: {
+    src: "/videos/watch-lifestyle.mp4",
+    poster: "/images/watch-lifestyle-poster.webp",
+  },
+};
+
+Treat these paths as configurable examples, not as files that already exist.
+
+Support:
+
+- MP4 videos.
+- WebM videos when available.
+- Poster images.
+- Lazy loading for below-the-fold videos.
+- Reduced-motion preferences.
+- Fallback images.
+- Missing video assets without broken layouts.
+
+Create reusable video components instead of duplicating video logic across sections.
+
+For background videos, use muted playback. For product demonstration videos, provide accessible playback controls.
+
+Never use random external video URLs or copyrighted product footage without permission.
+
+## 7. Advanced Animation Requirements
+
+Use Framer Motion or Motion for React where appropriate.
+
+Implement:
+
+- Hero content entrance animations.
+- Product image fade-in and subtle floating motion.
+- Scroll-triggered section reveals.
+- Staggered feature card animations.
+- Smooth hover transitions.
+- Subtle parallax effects where they improve the design.
+- Animated CTA hover states.
+- Optional scroll progress indicator.
+
+Animation rules:
+
+- Keep animations smooth and restrained.
+- Avoid excessive motion and distracting effects.
+- Do not animate every element continuously.
+- Respect prefers-reduced-motion.
+- Avoid heavy scroll listeners and unnecessary re-renders.
+- Ensure animations do not cause layout shifts.
+- Keep text readable throughout transitions.
+
+## 8. Responsive Design
+
+The entire website must work on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile devices.
+
+Requirements:
+
+- Mobile-first Tailwind CSS styling.
+- Responsive typography.
+- Flexible grids.
+- Correct image scaling.
+- Responsive video containers.
+- No horizontal overflow.
+- Touch-friendly buttons.
+- Accessible mobile navigation.
+- Consistent spacing at all breakpoints.
+
+Test at approximately 375px, 768px, 1024px, and 1440px viewport widths.
+
+## 9. Performance and Accessibility
+
+Optimize the implementation for real-world use.
+
+Requirements:
+
+- Use optimized WebP or AVIF images where available.
+- Lazy-load below-the-fold media.
+- Avoid loading every video simultaneously.
+- Use poster images and proper video sizing.
+- Avoid unnecessary dependencies.
+- Use semantic HTML.
+- Provide alt text for informative images.
+- Add accessible labels to interactive controls.
+- Ensure keyboard navigation works.
+- Maintain sufficient text contrast.
+- Support reduced motion.
+- Avoid autoplay audio.
+- Handle missing media assets gracefully.
+
+Keep the page fast and visually polished.
+
+## 10. Content and Data Management
+
+Create a centralized smartwatchData.js file containing:
+
+- Product name.
+- Hero headline.
+- Hero description.
+- CTA labels.
+- Product highlights.
+- Overview.
+- Feature categories.
+- Specifications.
+- Benefits.
+- Footer links.
+- Media paths.
+
+All product sections must read their content from this data file whenever practical.
+
+Do not scatter repeated product information throughout multiple component files.
+
+Preserve the supplied English product copy and technical values. Correct formatting only where necessary for consistent presentation.
+
+Do not invent additional product specifications, certifications, prices, customer reviews, or unsupported performance claims.
+
+## 11. Implementation Workflow
+
+Follow these steps in order:
+
+1. Inspect the existing VS Code project and identify its framework, entry points, routes, dependencies, assets, and current components.
+2. Briefly summarize the existing architecture and your implementation plan.
+3. Map the supplied product content to the new landing page sections.
+4. Create or refactor the reusable React components.
+5. Create the centralized product data file.
+6. Implement the layout using Tailwind CSS.
+7. Implement video backgrounds and product video components.
+8. Add motion effects and responsive behavior.
+9. Connect all navigation links and CTA buttons.
+10. Check for missing assets, broken imports, console errors, and layout overflow.
+11. Run the appropriate project build or development checks.
+12. Fix any issues caused by your changes.
+13. Provide a concise summary of files created or modified and how to add my own videos.
+
+Important: Work directly in the existing project files. Do not merely return code snippets or a tutorial. Implement the actual changes wherever your VS Code AI agent has file-editing permissions.
+
+Do not overwrite unrelated project files or remove existing functionality without a clear reason.
+
+## 12. Final Acceptance Criteria
+
+The implementation is complete only when:
+
+- Every major section has a separate React component.
+- All supplied product content is included.
+- The second reference screenshot informs the visual layout.
+- The existing project structure and functionality are respected.
+- The website is responsive across desktop, tablet, and mobile.
+- Background video sections support configurable local video assets.
+- Product demonstration videos have appropriate controls.
+- Missing videos do not break the layout.
+- Animations work without compromising accessibility.
+- Product content is centrally managed.
+- All buttons and navigation links work.
+- The project passes the available build and runtime checks.
+- The implementation contains no invented specifications or fake functionality.
+
+Start by inspecting my current project, then implement the complete component-based Xenex Smartwatch landing page.
